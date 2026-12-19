@@ -1,0 +1,59 @@
+/* PROTOTYPE — throwaway styles for the editorial direction.
+   Rules: docs/design-principles.md. One family (Archivo, width axis) + JuliaMono for code only. */
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/juliamono/400.css";
+
+.editorial {
+  --ground: #000;
+  --surface: #0e0e0e;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #f2f2f2;
+  --muted: rgba(242, 242, 242, 0.58);
+  --faint: rgba(242, 242, 242, 0.36);
+  --accent: #ff9a3c; /* one UI accent: a softened WoW-legendary orange */
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-stretch: 100%;
+  letter-spacing: 0.005em;
+  line-height: 1.6;
+  background: var(--ground);
+  color: var(--text);
+}
+.editorial h1, .editorial h2, .editorial h3 { text-wrap: balance; }
+.editorial p { text-wrap: pretty; }
+.editorial ::selection { background: var(--accent); color: #000; }
+.editorial a:focus-visible, .editorial button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.editorial .prose-link { text-decoration: underline; text-decoration-color: rgba(255,255,255,.25); text-underline-offset: 0.2em; }
+.editorial .prose-link:hover { text-decoration-color: var(--accent); }
+
+.font-display { font-stretch: 118%; font-weight: 780; letter-spacing: -0.02em; line-height: 0.98; }
+.font-narrow { font-stretch: 88%; font-weight: 500; }
+/* code only: never for labels */
+.font-apl, .font-code { font-family: "JuliaMono", ui-monospace, monospace; letter-spacing: 0; }
+
+html:has(.editorial) { scrollbar-color: #333 #000; scrollbar-width: thin; }
+
+.ring-scene {
+  --ring-r: 250px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.ring-card { width: 150px; height: 200px; margin-left: -75px; margin-top: -100px; }
+@media (min-width: 640px) {
+  .ring-scene { --ring-r: 360px; }
+  .ring-card { width: 200px; height: 260px; margin-left: -100px; margin-top: -130px; }
+}
+
+/* film grain on every card: an authored choice, kept */
+.frag-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes kafka-flow { from { left: -4%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { left: 100%; opacity: 0; } }
+.kafka-dot { animation: kafka-flow linear infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.cursor-blink { animation: blink 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kafka-dot, .cursor-blink { animation: none; }
+}

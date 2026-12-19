@@ -1,27 +1,20 @@
 import React from "react";
-import "./App.css";
-import { Navbar } from "@/components/sections/Navbar";
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { ExperienceSection } from "@/components/sections/Experience";
-import { ProjectsSection } from "@/components/sections/Projects";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
-import { projects } from "@/data/projects";
-import { experience } from "@/data/experience";
+import { EditorialPage } from "@/prototype/editorial/EditorialPage";
+import { Day2026_02 } from "@/prototype/aoc/Day2026_02";
+import { Day2026_03 } from "@/prototype/aoc/Day2026_03";
+
+// Routes are query params so the site works on GitHub Pages without a server rewrite:
+//   /              the main page
+//   /?aoc=2026-02  a write-up
+const writeups: Record<string, () => React.JSX.Element> = {
+  "2026-02": Day2026_02,
+  "2026-03": Day2026_03,
+};
 
 function App(): React.JSX.Element {
-  return (
-    <>
-      <Navbar />
-      <Hero />
-      <About />
-      <ExperienceSection experience={experience} />
-      <ProjectsSection projects={projects} />
-      <Contact />
-      <Footer />
-    </>
-  );
+  const aoc = new URLSearchParams(window.location.search).get("aoc");
+  const Writeup = aoc ? writeups[aoc] : undefined;
+  return Writeup ? <Writeup /> : <EditorialPage />;
 }
 
 export default App;
