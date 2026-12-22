@@ -297,7 +297,7 @@ export function Day2026_03(): React.JSX.Element {
   return (
     <div className="editorial min-h-screen overflow-x-clip text-white">
       <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-[var(--line)] bg-black px-5 py-3.5 sm:px-8">
-        <a href="?room=excel&sheet=2026" className="font-display text-xl">TL</a>
+        <a href="/excel?sheet=2026" className="font-display text-xl">TL</a>
         <span className="text-sm text-white/45">aoc / 2026 / 03</span>
       </header>
 

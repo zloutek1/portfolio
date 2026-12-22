@@ -1,6 +1,6 @@
 // PROTOTYPE. A wall of doors; each opens into a room with its own palette.
-//   ?room=home    the wall
-//   ?room=excel, languages, ai   built rooms; games and work open as stubs
+//   /             the wall
+//   /excel, /languages, /games, /work, /ai   the rooms
 // The door's colour grows to fill the screen, then breaks into tiles to show the room. Going back runs it in reverse.
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -9,18 +9,22 @@ import "./rooms.css";
 import { AiRoom } from "./AiRoom";
 import { AiArt, ExcelArt, GamesArt, LanguagesArt, WorkArt } from "./doorArt";
 import { ExcelRoom } from "./ExcelRoom";
+import { GamesRoom } from "./GamesRoom";
 import { LanguagesRoom } from "./LanguagesRoom";
+import { noteUrl } from "./notes";
+import { type DoorId } from "./roomIds";
+import { HOME, hrefTo, roomFromUrl } from "./useQuery";
+import { WorkRoom } from "./WorkRoom";
 
-type DoorId = "excel" | "languages" | "games" | "work" | "ai";
 type RoomId = "home" | DoorId;
-type Door = { title: string; line: string; colour: string; ink: string; Art: () => React.JSX.Element; plan: string };
+type Door = { title: string; line: string; colour: string; ink: string; Art: () => React.JSX.Element };
 
 const DOORS: Record<DoorId, Door> = {
-  excel: { title: "Excel", line: "I solve puzzles in one cell.", colour: "#2f6f50", ink: "#fff", Art: ExcelArt, plan: "" },
-  languages: { title: "Languages", line: "The stranger, the better.", colour: "#e6cb78", ink: "#2b2410", Art: LanguagesArt, plan: "" },
-  games: { title: "Games", line: "Minecraft and Warcraft, mostly.", colour: "#a5c8d8", ink: "#17303d", Art: GamesArt, plan: "An Advent of Code puzzle solved by a Minecraft datapack, then my World of Warcraft addons." },
-  work: { title: "Work", line: "Spring Boot, Kafka and a lot of parcels.", colour: "#d98d6e", ink: "#34150a", Art: WorkArt, plan: "Send a parcel through Kafka, break a consumer and watch it recover. Then InQool, NetSuite and my Spring articles." },
-  ai: { title: "AI", line: "Agents, and keeping them in line.", colour: "#a99bc9", ink: "#231a3a", Art: AiArt, plan: "" },
+  excel: { title: "Excel", line: "I solve puzzles in one cell.", colour: "#2f6f50", ink: "#fff", Art: ExcelArt },
+  languages: { title: "Languages", line: "The stranger, the better.", colour: "#e6cb78", ink: "#2b2410", Art: LanguagesArt },
+  games: { title: "Games", line: "Minecraft and Warcraft, mostly.", colour: "#a5c8d8", ink: "#17303d", Art: GamesArt },
+  work: { title: "Work", line: "Spring Boot, Kafka and a lot of parcels.", colour: "#d98d6e", ink: "#34150a", Art: WorkArt },
+  ai: { title: "AI", line: "Agents, and keeping them in line.", colour: "#a99bc9", ink: "#231a3a", Art: AiArt },
 };
 
 const NOTES = [
@@ -29,8 +33,6 @@ const NOTES = [
   { title: "Fixing Nvidia issues on NixOS", slug: "Fixing-Nvidia-issues-on-NixOS" },
 ];
 
-const isDoor = (v: string | null): v is DoorId => v !== null && v in DOORS;
-const roomFromUrl = (): RoomId => { const r = new URLSearchParams(window.location.search).get("room"); return isDoor(r) ? r : "home"; };
 const EASE = [0.76, 0, 0.24, 1] as const;
 const FULL = "inset(0px 0px 0px 0px)";
 
@@ -73,7 +75,7 @@ function follow(e: React.MouseEvent, go: Go, to: RoomId) {
 function DoorTile({ id, go }: { id: DoorId; go: Go }) {
   const { title, line, colour, ink, Art } = DOORS[id];
   return (
-    <a href={`?room=${id}`} data-door={id} className={`door door-${id}`} style={{ background: colour, color: ink }} onClick={(e) => follow(e, go, id)}>
+    <a href={hrefTo(id)} data-door={id} className={`door door-${id}`} style={{ background: colour, color: ink }} onClick={(e) => follow(e, go, id)}>
       <span className="door-art"><Art /></span>
       <span className="door-label">
         <span className="font-display door-title">{title}</span>
@@ -108,28 +110,13 @@ function Home({ go }: { go: Go }) {
       <section className="after-wall">
         <h2 className="font-display">From my notes</h2>
         <ul>
-          {NOTES.map((n) => <li key={n.slug}><a href={`https://blog.zloutek1.com/Main-Notes/${n.slug}`}>{n.title}</a></li>)}
+          {NOTES.map((n) => <li key={n.slug}><a href={noteUrl(n.slug)}>{n.title}</a></li>)}
         </ul>
         <footer>
           <a href="mailto:tomas.ljutenko@gmail.com">tomas.ljutenko@gmail.com</a>
           <a href="https://github.com/zloutek1">GitHub</a>
         </footer>
       </section>
-    </main>
-  );
-}
-
-function StubRoom({ id, go }: { id: "games" | "work"; go: Go }) {
-  const { title, plan, colour, ink, Art } = DOORS[id];
-  return (
-    <main className="stub" tabIndex={-1} style={{ background: colour, color: ink }}>
-      <a href="?room=home" className="stub-back" onClick={(e) => follow(e, go, "home")}>Back to the doors</a>
-      <div className="stub-art"><Art /></div>
-      <div>
-        <h1 className="font-display">{title}</h1>
-        <p>{plan}</p>
-        <p className="stub-note">Not built yet. Excel, Languages and AI are open.</p>
-      </div>
     </main>
   );
 }
@@ -151,7 +138,7 @@ export function RoomsSite(): React.JSX.Element {
 
   const go: Go = (to) => {
     if (phase) return;
-    window.history.pushState(null, "", `?room=${to}`);
+    window.history.pushState(null, "", to === "home" ? HOME : hrefTo(to));
     travel(to);
   };
 
@@ -160,6 +147,10 @@ export function RoomsSite(): React.JSX.Element {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, [travel]);
+
+  useEffect(() => {
+    document.title = room === "home" ? "Tomáš Ljutenko, backend engineer" : `${DOORS[room].title}, Tomáš Ljutenko`;
+  }, [room]);
 
   // on arrival: put the scroll back and move focus, before anything is painted
   const previous = useRef<RoomId>(room);
@@ -170,7 +161,7 @@ export function RoomsSite(): React.JSX.Element {
     window.scrollTo({ top: room === "home" ? homeScroll.current : 0, behavior: "instant" });
     const target = room === "home" ? `[data-door="${from}"]` : "main";
     document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
-    if (room === "home" && isDoor(from)) setPhase((p) => (p ? { kind: "shrink", door: from, inset: doorInset(from) } : p));
+    if (room === "home" && from !== "home") setPhase((p) => (p ? { kind: "shrink", door: from, inset: doorInset(from) } : p));
   }, [room]);
 
   const onHome = (e: React.MouseEvent) => follow(e, go, "home");
@@ -180,7 +171,8 @@ export function RoomsSite(): React.JSX.Element {
       {room === "excel" && <ExcelRoom onHome={onHome} />}
       {room === "languages" && <LanguagesRoom onHome={onHome} onExcel={(e) => follow(e, go, "excel")} />}
       {room === "ai" && <AiRoom onHome={onHome} />}
-      {(room === "games" || room === "work") && <StubRoom id={room} go={go} />}
+      {room === "games" && <GamesRoom onHome={onHome} />}
+      {room === "work" && <WorkRoom onHome={onHome} />}
 
       {phase && (
         <div className="curtain" aria-hidden style={{ "--door": DOORS[phase.door].colour } as React.CSSProperties}>

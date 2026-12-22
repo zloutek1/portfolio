@@ -1,6 +1,7 @@
 // PROTOTYPE. The AI room. Its first exhibit is true and already exists: how this site got made.
 // TODO(Tomáš): this quotes our working sessions, so check you are happy with every line before it goes live.
 import React from "react";
+import { HOME } from "./useQuery";
 
 const VERSIONS = [
   { name: "A glowing ring", what: "The site I had before: a CV with a nice background.", verdict: "Ugly and out of date." },
@@ -20,7 +21,7 @@ const RULES = [
 export function AiRoom({ onHome }: { onHome: (e: React.MouseEvent) => void }): React.JSX.Element {
   return (
     <main className="paper ai" tabIndex={-1}>
-      <a href="?room=home" className="quiet-link room-back" onClick={onHome}>Back to the doors</a>
+      <a href={HOME} className="quiet-link room-back" onClick={onHome}>Back to the doors</a>
       <h1 className="font-display room-title">You are standing in my AI project.</h1>
       <p className="lead">I built this site by talking to a coding agent. Most of the work was saying no.</p>
       <ol className="versions">

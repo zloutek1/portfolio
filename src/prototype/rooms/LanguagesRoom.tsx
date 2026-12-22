@@ -4,7 +4,7 @@ import { EXCEL_DAYS } from "./aoc/catalogue";
 import { WRITEUPS } from "./aoc/writeups";
 import { LanguageIcon } from "./LanguageIcon";
 import { LANGUAGES, type Language } from "./languages";
-import { hrefTo, stay, useQuery } from "./useQuery";
+import { HOME, hrefTo, stay, useQuery } from "./useQuery";
 import { WriteupPage } from "./WriteupPage";
 
 type Click = (e: React.MouseEvent) => void;
@@ -24,7 +24,7 @@ function Details({ l, onExcel }: { l: Language; onExcel: Click }) {
         <p>{l.about}</p>
       </div>
       {l.room === "excel" ? (
-        <p className="lang-room"><a className="solid-link" href="?room=excel" onClick={onExcel}>Go to the Excel room</a></p>
+        <p className="lang-room"><a className="solid-link" href={hrefTo("excel")} onClick={onExcel}>Go to the Excel room</a></p>
       ) : (
         <ul className="pieces">
           {l.pieces.map((p) => (
@@ -46,7 +46,7 @@ export function LanguagesRoom({ onHome, onExcel }: { onHome: Click; onExcel: Cli
   const open = useQuery("languages", "lang");
   return (
     <main className="paper languages" tabIndex={-1}>
-      <a href="?room=home" className="quiet-link room-back" onClick={onHome}>Back to the doors</a>
+      <a href={HOME} className="quiet-link room-back" onClick={onHome}>Back to the doors</a>
       {read && read in WRITEUPS ? <WriteupPage key={read} id={read} room="languages" back={open ? { lang: open } : {}} /> : (
         <>
           <h1 className="font-display room-title">Languages I have made something in.</h1>

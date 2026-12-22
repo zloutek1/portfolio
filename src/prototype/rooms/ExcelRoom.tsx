@@ -5,7 +5,7 @@ import { EXCEL_DAYS, EXCEL_YEARS } from "./aoc/catalogue";
 import { SHEETS } from "./aoc/sheets";
 import { Explain, type Cell, type ExplainStep } from "./Explain";
 import { plural, type SheetStep } from "./aoc/kit";
-import { hrefTo, stay, useQuery } from "./useQuery";
+import { HOME, hrefTo, stay, useQuery } from "./useQuery";
 import { findSquares, part, spinFarthestFirst, spinInOrder, sum, WHEEL, type Square } from "./logic";
 
 /* ---------- sheet geometry ---------- */
@@ -566,7 +566,7 @@ export function ExcelRoom({ onHome }: { onHome: (e: React.MouseEvent) => void })
   return (
     <main className="excel" tabIndex={-1}>
       <div className="xl-title">
-        <a href="?room=home" onClick={onHome}>Back to the doors</a>
+        <a href={HOME} onClick={onHome}>Back to the doors</a>
         <span>Excel</span>
       </div>
       <div className={`xl-bar ${open ? "is-open" : ""}`}>
