@@ -1,0 +1,194 @@
+{
+ "2021-01": [
+  {
+   "name": "C2",
+   "text": "=SUM(B2:B2000)"
+  },
+  {
+   "name": "B1",
+   "text": "=IF(ISTEXT(A3), \"\", SUM(A1:A3))"
+  }
+ ],
+ "2021-02": [
+  {
+   "name": "B3",
+   "text": "=LEFT(A3, FIND(\" \", A3)-1)"
+  },
+  {
+   "name": "D3",
+   "text": "=IF(B3=\"forward\", D2+C3, D2)"
+  },
+  {
+   "name": "H2",
+   "text": "=F2*G2"
+  },
+  {
+   "name": "E3",
+   "text": "=IF(B3=\"\", \"\", IF(B3=\"forward\", E2+C3*F2, E2))"
+  }
+ ],
+ "2021-03": [
+  {
+   "name": "B5",
+   "text": "=INT(RIGHT(LEFT(A2#, COLUMN(A:A)), 1))"
+  },
+  {
+   "name": "C2",
+   "text": "=FILTER(A2#, INT(RIGHT(LEFT(A2#, COLUMN(A:A)), 1))=B2)"
+  }
+ ],
+ "2021-04": [
+  {
+   "name": "D8",
+   "text": "=LET(top_left, ADDRESS(INDEX(D17:D696, D14), 6+(D14-1)*7+1),\n           winning_board, OFFSET(INDIRECT(top_left), 0, 0, 5, 5),\n           SUM(IFERROR(INT(winning_board), 0)))"
+  },
+  {
+   "name": "D5",
+   "text": "=D8*D10"
+  }
+ ],
+ "2021-05": [
+  {
+   "name": "B2",
+   "text": "=INT(LEFT(A2#, FIND(\",\",A2#) - 1))"
+  },
+  {
+   "name": "G2",
+   "text": "=IF(B2#<=D2#,B2#,D2#)"
+  },
+  {
+   "name": "P2",
+   "text": "=LET(hor_index, FILTER(ROW($G$2#),$G$2#=$I$2#), INDEX(G:G, hor_index))"
+  },
+  {
+   "name": "Z2",
+   "text": "=LET(y, ROW(1:1)-1,\n           x, COLUMN(A:A)-1,\n          horizontal_intersects,\n               LET(match,AGGREGATE(15,3,($P$2#=x)/($P$2#=x)*ROW($P$2#),ROW($P$2#)-1),\n                        SUM(IF(ISERROR(match), 0, LET(\n                              indexes, FILTER(match,ISNUMBER(match)),\n                              left, INDEX($Q$2#, indexes-1),\n                              right, INDEX($S$2#, indexes-1),\n                              IF(left <= y, IF(y <= right, 1, 0), 0))))),\n           vertical_intersects,\n               LET(match,AGGREGATE(15,3,($V$2#=y)/($V$2#=y)*ROW($V$2#),ROW($V$2#)-1),\n                        SUM(IF(ISERROR(match), 0, LET(\n                            indexes, FILTER(match,ISNUMBER(match)),\n                            left, INDEX($U$2#, indexes-1),\n                            right, INDEX($W$2#, indexes-1),\n                            IF(left <= x, IF(x <= right, 1, 0), 0))))),\n         intersects, SUM(horizontal_intersects, vertical_intersects),\n         IF(intersects=0, \".\", intersects))"
+  }
+ ],
+ "2021-06": [
+  {
+   "name": "H2",
+   "text": "=COUNTIF($C$2:$C$641, H1)"
+  },
+  {
+   "name": "H3",
+   "text": "=I2:N2"
+  },
+  {
+   "name": "O3",
+   "text": "=P2"
+  },
+  {
+   "name": "R2",
+   "text": "=SUM(H2:P2)"
+  }
+ ],
+ "2021-07": [
+  {
+   "name": "C3",
+   "text": "=IFERROR(INT(MID($A$3, B2+1, B3-B2-1)), \"\")"
+  },
+  {
+   "name": "H3",
+   "text": "=IFERROR(ABS($C3 - H$2), \"\")"
+  },
+  {
+   "name": "H1",
+   "text": "=SUM(H3:H26)"
+  },
+  {
+   "name": "H3",
+   "text": "=IFERROR(LET(n, ABS($C3 - H$2), n*(n+1)/2), \"\")"
+  }
+ ],
+ "2021-08": [
+  {
+   "name": "O5",
+   "text": "=LET(index,(ROW(A1)-1)/6,\nIF(MOD(index,1)=0,IFERROR(SUM(INT(LEN($D6:$G6)=2)),\"\"), \"\"))"
+  },
+  {
+   "name": "S5",
+   "text": "=LET(index,(ROW(A1)-1)/6,\nIF(MOD(index,1)=0,\nSUM(O5:R5),\"\"))"
+  },
+  {
+   "name": "P4",
+   "text": "=FILTER($D4:$M4, LEN($D4:$M4)=2)"
+  },
+  {
+   "name": "Z4",
+   "text": "=INDEX($O$3:$X$3, MATCH(D6, $O$4:$X$4, 0))"
+  }
+ ],
+ "2023-02": [
+  {
+   "name": "A1",
+   "text": "=SUM(B:B)"
+  }
+ ],
+ "2023-03": [
+  {
+   "name": "B1",
+   "text": "=SUM(M1#)"
+  }
+ ],
+ "2023-04": [
+  {
+   "name": "A1",
+   "text": "=SUM(F:F)"
+  }
+ ],
+ "2023-05": [
+  {
+   "name": "A1",
+   "text": "=MIN(C:C)"
+  },
+  {
+   "name": "A2",
+   "text": "=TRANSPOSE(TEXTSPLIT(input, CHAR(10)&CHAR(10)))"
+  }
+ ],
+ "2023-09": [
+  {
+   "name": "A1",
+   "text": "=SUM(W:W)"
+  }
+ ],
+ "2024-01": [
+  {
+   "name": "C2",
+   "text": "=LET(\n    left, CHOOSECOLS(input, 1),\n    right, CHOOSECOLS(input, 2),\n    right_unique, UNIQUE(right),\n\n    counts, MAP(right_unique, LAMBDA(u, SUM(--(right=u)))),\n    occurances, HSTACK(right_unique, counts),\n\n    paired, IFNA(VLOOKUP(left, occurances, 2, FALSE), 0),\n    SUM(left * paired)\n)"
+  }
+ ],
+ "2026-04": [
+  {
+   "name": "C2",
+   "text": "=SUM(C4:C3970)"
+  }
+ ],
+ "2026-05": [
+  {
+   "name": "C3",
+   "text": "=REGEXREPLACE(C2#, \"[\\[\\]]\", \"\")"
+  },
+  {
+   "name": "C5",
+   "text": "=SUM(B9:Z1048576)"
+  }
+ ],
+ "2026-06": [
+  {
+   "name": "E2",
+   "text": "=LET(known, NUMBERVALUE(IFNA(TEXTSPLIT(XLOOKUP(D2, NUMBERVALUE(TEXTBEFORE($B$2#, \"-\")), TEXTAFTER($B$2#, \"-\")), \",\"), \"\")),\n     inferred, TRANSPOSE(NUMBERVALUE(FILTER(TEXTBEFORE(B$2#, \"-\"),\n         MAP(B$2#,LAMBDA(cellText,\n             ISNUMBER(MATCH(D2,NUMBERVALUE(TEXTSPLIT(TEXTAFTER(cellText,\"-\"),\",\")),0))\n         )), \"\"))),\n\n     joined, HSTACK(known, inferred),\n     IF(D2=\"\", \"\", FILTER(joined, joined))\n)"
+  },
+  {
+   "name": "K3",
+   "text": "=LET(data, Part1!E2:H1682,\n     blanks, BYROW(data, LAMBDA(row, COUNTBLANK(row))),\n     maxBlanks, MAX(FILTER(blanks, blanks<COLUMNS(data), -1)),\n     idx, FILTER(SEQUENCE(ROWS(blanks)), blanks=maxBlanks),\n     INDEX(Part1!D2#, idx)\n)"
+  }
+ ],
+ "2023-08": [
+  {
+   "name": "fx",
+   "text": "'NextStep(inp, step)\n=LAMBDA(inp,step, \n      LET(pattern, INDEX(Part1!$A$2#, 1, 1), \n             dir, MID(pattern, MOD(step - 1, LEN(pattern))+1, 1), \n             map,DROP(Part1!$A$2#,2),\n              VLOOKUP(inp,map,2+(dir=\"R\")*1,FALSE)) )"
+  }
+ ]
+}
